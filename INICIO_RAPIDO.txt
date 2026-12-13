@@ -1,0 +1,10 @@
+INICIO RAPIDO
+1) Inicia MySQL en XAMPP.
+2) Importa database/01_schema.sql en phpMyAdmin.
+3) Terminal 1: cd backend/ProductosApi && dotnet restore && dotnet run --urls http://localhost:5080
+4) Terminal 2: cd frontend && npm install && npm start
+5) Abre http://localhost:4200
+6) Usuario: admin  Contraseña: Admin123!
+
+Requisitos: .NET SDK 8, Node.js 20.11+ y XAMPP/MySQL.
+Lee README.md para detalles, seguridad y pruebas.

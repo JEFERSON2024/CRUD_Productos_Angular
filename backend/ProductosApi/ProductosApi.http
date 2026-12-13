@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:5080
+
+### 1. Obtener token CSRF (copiar token del JSON y usarlo en X-XSRF-TOKEN; la cookie antiforgery también debe conservarse)
+GET {{baseUrl}}/api/auth/csrf
+
+### 2. Login (usar admin / Admin123! y el token CSRF obtenido)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfToken}}
+
+{ "username": "admin", "password": "Admin123!" }
+
+### 3. Consultar sesión
+GET {{baseUrl}}/api/auth/me
+
+### 4. Listar productos
+GET {{baseUrl}}/api/productos
+
+### 5. Crear producto
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfToken}}
+
+{ "nombre": "Monitor 24 pulgadas", "descripcion": "Monitor Full HD", "precio": 129.99, "stock": 8 }
+
+### 6. Consultar un producto (reemplace 1 por el ID real)
+GET {{baseUrl}}/api/productos/1
+
+### 7. Actualizar producto
+PUT {{baseUrl}}/api/productos/1
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrfToken}}
+
+{ "nombre": "Monitor 24 pulgadas actualizado", "descripcion": "Monitor IPS Full HD", "precio": 139.99, "stock": 10 }
+
+### 8. Eliminar producto
+DELETE {{baseUrl}}/api/productos/1
+X-XSRF-TOKEN: {{csrfToken}}
+
+### 9. Logout
+POST {{baseUrl}}/api/auth/logout
+X-XSRF-TOKEN: {{csrfToken}}
